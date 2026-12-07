@@ -6,16 +6,21 @@ Paper: (see submission)
 
 # Getting Started
 
-A docker image can be built and run locally with the following commands:
+The docker image can be loaded with:
+````
+    docker load -i push-stream.tar
+````
+
+Alternatively the docker image can be built and run locally with the following commands:ZZ
 ````
     git clone https://github.com/elavoie/push-stream-artifact
     cd push-stream-artifact
-    docker build -t push-stream .
+    docker build .
 ````
 
 An interactive session with the image can be started as follows:
 ````
-     docker run -it push-stream
+     docker run -it 3a10f6655a33
 ````
 
 All specifications are in the `push-stream-specs` folder within the image:

@@ -1,6 +1,6 @@
-URL:
-Hash: 
-Paper: https://arxiv.org/abs/2609.33813 (Not up-to-date at time of artifact submission, see submitted pdf instead)
+URL: https://github.com/elavoie/push-stream-artifact/releases/download/docker-1.0.0/push-stream.tar
+Hash: sha256:3a10f6655a33f338aa47028a5ebeb2c40a4420c350bb7e28a1dc469df4bd9c3e
+Paper: (see submission) 
 
 # Getting Started
 

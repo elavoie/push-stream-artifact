@@ -11,7 +11,7 @@ The docker image can be loaded with:
     docker load -i push-stream.tar
 ````
 
-Alternatively the docker image can be built and run locally with the following commands:ZZ
+Alternatively the docker image can be built and run locally with the following commands:
 ````
     git clone https://github.com/elavoie/push-stream-artifact
     cd push-stream-artifact

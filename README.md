@@ -1,26 +1,43 @@
-URL: https://github.com/elavoie/push-stream-artifact/releases/download/docker-1.0.0/push-stream.tar
+URL: https://github.com/elavoie/push-stream-artifact/releases/download/docker-1.0.1/push-stream.tar
 
-Hash: sha256:3a10f6655a33f338aa47028a5ebeb2c40a4420c350bb7e28a1dc469df4bd9c3e
+Hash: sha256:f1ea6862efd2b7fca5f804487504ab4cc8ece4a65a491aaff308e5a8e60aab55
 
 Paper: (see submission) 
 
 # Getting Started
 
-The docker image can be loaded with:
+## Option 1: Pre-built arm64 image
+
+The docker image downloaded from the URL above can be loaded with:
 ````
     docker load -i push-stream.tar
 ````
 
+This should output:
+````
+Loaded image ID: sha256:8145f8229193bdd61539eafb8bcb23de34d7c91a94371a1df417f317459b6a59
+````
+
+The image is tagged with 'push-stream' for later reference:
+````
+    docker tag sha256:8145f8229193bdd61539eafb8bcb23de34d7c91a94371a1df417f317459b6a59 push-stream
+````
+
+## Option 2: Custom built image 
 Alternatively the docker image can be built and run locally with the following commands:
 ````
     git clone https://github.com/elavoie/push-stream-artifact
     cd push-stream-artifact
-    docker build .
+    docker build . -t push-stream
 ````
+
+The image identifier will be different as some dependencies may have been updated in the meantime.
+
+## Interactive Session
 
 An interactive session with the image can be started as follows:
 ````
-     docker run -it 3a10f6655a33
+     docker run -it push-stream
 ````
 
 All specifications are in the `push-stream-specs` folder within the image:
@@ -96,13 +113,13 @@ The modules listed in Table 1 have the corresponding definition in the ````PushS
 | Drain      | Drain            |
 | Reduce     | Drain            | 
 
-Corresponding Python modules are available in the ````push-stream-python```` sub-directory of the ````/home```` directory. Some example test scripts are provided under ````push-stream-python/pushstream/tests````.
+Corresponding Python modules are available in the ````push-stream-python```` sub-directory of the ````/home```` directory. Some example test scripts are provided under ````push-stream-python/pushstream/tests````. The `test_subprocess` script must be run from its own directory.
 
 ## Evaluation: Correctness
 
 Table 2 summarizes the properties of the protocol and which specification covers which of them. The title of the specification in the Appendix corresponds to the name of the file.
 
-The only unusual aspect is that the "Leniency" property is tested as a separate specification to ensure all possible states consistent with the "TypeOK" assertion do satisfy it. This may is not be guaranteed otherwise because not all "TypeOK" states may be reachable.
+The only unusual aspect is that the "Leniency" property is tested as a separate specification to ensure all possible states consistent with the "TypeOK" assertion do satisfy it. This may not be guaranteed otherwise because not all "TypeOK" states may be reachable.
 
 ### Cost of Verification
 
